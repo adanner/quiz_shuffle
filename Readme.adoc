@@ -16,7 +16,7 @@ Some of the technical criticism in the comments suggested.
 
 * Results are often wrong
 * "LLMs do not roll fair dice" (i.e., they are not random, and other methods would be better)
-* Claims that an LLM could right a program that fairly shuffles had some skepticism. 
+* Claims that an LLM could write a program that fairly shuffles were met with some skepticism. 
 
 
 = Trying it out 
