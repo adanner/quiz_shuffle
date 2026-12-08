@@ -1,8 +1,16 @@
+:toc:
+
 Inspired from the following Facebook post from Prof. Tim Burke, Swarthmore Department of History:
 
-    I'm generally so negative about generative AI but I will say this much: 
-    a.  as the search results improve and the rest of the Internet dies in the era of enshittification, being able to query in natural language sometimes provides decent outcomes, better than pure link lists would, especially without anything like a meaningful relevance hierarchy; 
-    b.  today I had a bank of 20 questions I'd written for a quiz where students just have to do 5 questions (my first multiple choice quiz in 30 years!) and I asked Gemini to just quickly output 15 random assortments of 5 questions from my list, using all 20 in the bank equally and...it did that in a few seconds and it was good. In a purely manual, pre-digital environment, that would have taken a bit
+= Post 
+
+I'm generally so negative about generative AI but I will say this much: 
+
+a.  as the search results improve and the rest of the Internet dies in the era of enshittification, being able to query in natural language sometimes provides decent outcomes, better than pure link lists would, especially without anything like a meaningful relevance hierarchy; 
+
+b.  today I had a bank of 20 questions I'd written for a quiz where students just have to do 5 questions (my first multiple choice quiz in 30 years!) and I asked Gemini to just quickly output 15 random assortments of 5 questions from my list, using all 20 in the bank equally and...it did that in a few seconds and it was good. In a purely manual, pre-digital environment, that would have taken a bit
+
+== Criticism
 
 Some of the technical criticism in the comments suggested.
 
@@ -11,23 +19,28 @@ Some of the technical criticism in the comments suggested.
 * Claims that an LLM could right a program that fairly shuffles had some skepticism. 
 
 
+= Trying it out 
+
 Let's try it!
 
 First I wrote my own Python program to do this, see link:shuffleqs.py[shuffleqs.py]. The initial prompt of sample five questions from a pool of 20 questions for 15 students made the problem a little easier as the number of questions per student (5) divides evenly into the number questions in the pool (20). I added an extension to support solutions where this even division property is not the case, which took most of the work. Documentation and testing took about 15 minutes of work. 
 
+
+== AI prompt
 On to the AI/LLM solution. I used Microsoft Copilot in Visual Studio Code and gave it the following prompt:
 
+I'd like to create a list of questions to ask students on quiz and sample questions from a pool. Assume:
 
-    I'd like to create a list of questions to ask students on quiz and sample questions from a pool. Assume:
+* n questions in a pool
+* p students in a class
+* k questions per student
 
-    * n questions in a pool
-    * p students in a class
-    * k questions per student
+questions per student should be unique and questions should be sampled from the pool as evenly as possible.
 
-    questions per student should be unique and questions should be sampled from the pool as evenly as possible.
+Write a python program that supports this function and generates a list of question assignments for a class of 15 students getting 5 questions each from a pool of 20 questions.
 
-    Write a python program that supports this function and generates a list of question assignments for a class of 15 students getting 5 questions each from a pool of 20 questions.
 
+== AI results 
 
 CoPilot chose Claude Sonnet 5.5 as the LLM and produced the following transcript in 16 seconds using 8.2 credits. 
 
@@ -46,6 +59,8 @@ That gives two guarantees:
 Pass seed for reproducible assignments. Running the file prints each student's list (questions numbered 1–20) and the usage count per question.
 
 AI assisted solution is in link:shuffleqs_copilot.py[shuffleqs_copilot.py]. 
+
+== AI Eval
 
 This solution is a more compact of my solution. It doesn't explicitly confirm uniqueness of questions per student, but I could have easily asked it to add that. Additionally, it's pretty clear that the solution provides unique questions per student and even use of the question pool (at least to me). It does show the question use count, which shows no question is used more than once more often than any other.
 
