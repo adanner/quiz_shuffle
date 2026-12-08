@@ -62,7 +62,7 @@ AI assisted solution is in link:shuffleqs_copilot.py[shuffleqs_copilot.py].
 
 == AI Eval
 
-This solution is a more compact of my solution. It doesn't explicitly confirm uniqueness of questions per student, but I could have easily asked it to add that. Additionally, it's pretty clear that the solution provides unique questions per student and even use of the question pool (at least to me). It does show the question use count, which shows no question is used more than once more often than any other.
+This solution is a more compact version of my solution. It doesn't explicitly confirm uniqueness of questions per student, but I could have easily asked it to add that. Additionally, it's pretty clear that the solution provides unique questions per student and even use of the question pool (at least to me). It does show the question use count, which shows no question is used more than once more often than any other.
 
 The AI solution shuffles the questions randomly, but then (stably) sorts the questions by their use count and takes the first k questions for each student. This ensures that each student gets unique questions and that the questions are used as evenly as possible across all students.
 
